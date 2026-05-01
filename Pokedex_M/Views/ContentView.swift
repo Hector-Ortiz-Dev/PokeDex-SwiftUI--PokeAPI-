@@ -94,9 +94,29 @@ struct ContentView: View {
     @ViewBuilder
     private func pokemonDetailView(pokemonData: PKMPokemon) -> some View {
         VStack(spacing: 15) {
-            Text("\(pokemonData.name?.capitalized ?? "N/A")")
-                .font(.largeTitle)
-                .bold()
+            VStack(spacing: 5) {
+                Text("\(pokemonData.name?.capitalized ?? "N/A")")
+                    .font(.largeTitle)
+                    .bold()
+                
+                // Tipos de Pokémon
+                if let types = pokemonData.types {
+                    HStack(spacing: 8) {
+                        ForEach(types, id: \.slot) { typeEntry in
+                            if let typeName = typeEntry.type?.name {
+                                Text(translateType(typeName))
+                                    .font(.footnote)
+                                    .bold()
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 6)
+                                    .background(colorForType(typeName))
+                                    .foregroundColor(.white)
+                                    .clipShape(Capsule())
+                            }
+                        }
+                    }
+                }
+            }
             
             HStack(spacing: 40) {
                 VStack {
